@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        .header { text-align: center; border-bottom: 2px solid black; margin-bottom: 20px; }
+        .question { margin-bottom: 15px; display: flex; justify-content: space-between; }
+    </style>
+</head>
+<body style="padding: 50px;">
+    <div class="header">
+        <h1>XYZ COLLEGE OF ENGINEERING</h1>
+        <h3>Internal Assessment Examination</h3>
+        <p>Target CO: {{ co }}</p>
+    </div>
+
+    {% for q in questions %}
+    <div class="question">
+        <span>{{ loop.index }}. {{ q[0] }}</span>
+        <span>[CO: {{ co }}]</span>
+    </div>
+    {% endfor %}
+
+    <button onclick="window.print()" style="margin-top: 30px;">Print as PDF</button>
+</body>
+</html>
